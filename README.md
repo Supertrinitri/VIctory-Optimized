@@ -43,3 +43,20 @@ Original authors retain their respective copyrights.
 
 This distribution does not include game files, compiled
 executables or BCPack tables.
+## Technologies and development tools
+
+- **Rust:** Core runtime, GPU command processing and rendering optimizations.
+- **Direct3D 12:** Graphics backend.
+- **Batchfile:** Windows launcher and performance configuration.
+- **PowerShell:** Development automation, benchmarking and diagnostics.
+- **ChatGPT, Astra and Codex:** AI-assisted development, code analysis and optimization.
+- **Supertrinitri:** Project maintainer, testing and development coordination.
+
+## Source reference
+
+The source directory contains the modified Rust files for reference.
+It is not a standalone buildable project. Use the included patch
+with the specified upstream commit to build the complete project.
+
+Original source copyrights and GPL v3 licensing are retained.
+Modifications by Supertrinitri, November 2026.
