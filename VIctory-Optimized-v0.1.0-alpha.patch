@@ -1,0 +1,949 @@
+diff --git a/Play-VIctory-Optimized.bat b/Play-VIctory-Optimized.bat
+new file mode 100644
+index 0000000..e860cda
+--- /dev/null
++++ b/Play-VIctory-Optimized.bat
+@@ -0,0 +1,93 @@
++@echo off
++setlocal
++cd /d "%~dp0"
++title VIctory-Optimized - Supertrinitri
++echo ========================================
++echo VIctory-Optimized v0.1.0-alpha
++echo Maintainer: Supertrinitri
++echo Xbox Series X - 720p Performance Preset
++echo ========================================
++set "VICTORY_D3D12_WARP="
++set "VICTORY_D3D12_DEBUG="
++set "VICTORY_D3D12_DRED="
++set "VICTORY_GPU_TIMING="
++set "VICTORY_WINDOW_UPLOAD=1"
++set "VICTORY_WAVE_WIDE="
++set "VICTORY_INPLACE="
++set "VICTORY_CAPTURE_WORLD="
++set "VICTORY_TARGET_SIZES="
++set "VICTORY_TRACE_SCENE_DEPTH="
++set "VICTORY_ASK_ONCE=1"
++set "VICTORY_ASYNC_SUBMIT=1"
++set "VICTORY_BACK_OWN_VIEW=1"
++set "VICTORY_CARD_BUFFERS_MB=512"
++set "VICTORY_CARD_BUFFERS_MIN_KB=64"
++set "VICTORY_CARD_HASH_LEN=1"
++set "VICTORY_CARD_CHANGED_LIST=1"
++set "VICTORY_CARD_REHASH_RUNS=1"
++set "VICTORY_CARD_WINDOWS_MB=512"
++set "VICTORY_COPY_PLAIN=1"
++set "VICTORY_DISPLAY_MODE=1280x720"
++set "VICTORY_DSTORAGE_READERS=4"
++set "VICTORY_INDIRECT_GATHER=1"
++set "VICTORY_INDIRECT_WINDOW=1"
++set "VICTORY_JOIN_COPIES=1"
++set "VICTORY_JOIN_PARTS=1"
++set "VICTORY_KEEP_SNAPSHOTS=0"
++set "VICTORY_LATE_WAIT=3"
++set "VICTORY_LATE_WAIT_LISTS=64"
++set "VICTORY_LEVELS_ON_DEMAND=1"
++set "VICTORY_LOG=info"
++set "VICTORY_LOW_GRAPHICS=0"
++set "VICTORY_MEMORY_MAP=0"
++set "VICTORY_MERGE_GAP=0"
++set "VICTORY_MERGE_RUNS=4096"
++set "VICTORY_QUEUE2=1"
++set "VICTORY_RELAY=2"
++set "VICTORY_RESOLUTION=1280x720"
++set "VICTORY_SHADER_OPT=63"
++set "VICTORY_SNAPSHOT_POOL_MB=64"
++set "VICTORY_STAGING_POOL=0"
++set "VICTORY_STAGING_POOL_MB=32"
++set "VICTORY_TEXTURE_BACK=1"
++set "VICTORY_TEXTURE_NO_WAIT=1"
++set "VICTORY_WIDE_BACK=1"
++set "VICTORY_WIDE_REFRESH=1"
++set "VICTORY_WINDOW_KB=512"
++set "VICTORY_WINDOW_TAILS=1"
++
++set "VICTORY_DATA_DIR=%LOCALAPPDATA%\VIctory-Optimized\data"
++set "VICTORY_CACHE_DIR=%LOCALAPPDATA%\VIctory-Optimized\cache"
++
++set "GAME_EXE=%~1"
++if not defined GAME_EXE (
++    set /p "GAME_EXE=Enter the full path to game_scarlett_master.exe: "
++)
++
++set "GAME_EXE=%GAME_EXE:"=%"
++
++if not exist "%GAME_EXE%" (
++    echo ERROR: Game executable not found.
++    pause
++    exit /b 1
++)
++
++if not exist "%~dp0victory.exe" (
++    echo ERROR: victory.exe not found.
++    pause
++    exit /b 1
++)
++
++if not exist "%VICTORY_DATA_DIR%" mkdir "%VICTORY_DATA_DIR%"
++if not exist "%VICTORY_CACHE_DIR%" mkdir "%VICTORY_CACHE_DIR%"
++
++echo Starting VIctory-Optimized...
++echo Resolution: 1280x720
++echo Log: %VICTORY_DATA_DIR%\victory.log
++
++"%~dp0victory.exe" run "%GAME_EXE%" --console series-x --execute > "%VICTORY_DATA_DIR%\victory.log" 2>&1
++
++set "RESULT=%ERRORLEVEL%"
++echo VIctory exited with code %RESULT%.
++pause
++exit /b %RESULT%
+diff --git a/README.md b/README.md
+index 912aad5..cbf2dc7 100644
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,71 @@
++# VIctory-Optimized
++
++**Maintained by Supertrinitri**
++
++Experimental performance-focused fork of VIctory for Windows PCs.
++
++## v0.1.0-alpha
++
++This build focuses on improving performance and reducing CPU-side
++graphics overhead on mid-range hardware.
++
++### Features
++
++- Xbox Series X execution preset.
++- Default 1280x720 rendering and display configuration.
++- Graphics root constant reuse.
++- Reduced temporary allocations.
++- Optimized command processing.
++- GPU upload heaps when supported.
++- Resizable BAR support through compatible hardware.
++- Tuned memory and transfer settings.
++- Independent save and cache directories.
++- Performance diagnostics.
++
++### Installation
++
++1. Download and extract the release package.
++2. Run Play-VIctory-Optimized.bat.
++3. Enter the full path to your legally obtained game executable.
++4. Wait for shader compilation and initialization.
++
++### Development test hardware
++
++- Intel Core i5-10400F
++- NVIDIA GeForce RTX 5060 8 GB
++- 16 GB DDR4 RAM
++- Windows 11
++- Resizable BAR enabled
++
++The development build achieved approximately 4 FPS in selected
++gameplay scenes. Performance varies significantly by scene,
++hardware, memory pressure and shader compilation.
++
++### Known limitations
++
++- Experimental software, not a finished PC port.
++- GPU crashes and rendering issues may occur.
++- High RAM and VRAM usage.
++- Missing or incomplete graphical effects.
++- The public binary was rebuilt from the development source
++  but has not been separately gameplay-tested.
++
++### Credits and license
++
++Based on fxceless/victory-gta6 (commit 32b31f7) and its contributors. https://github.com/fxceless/victory-gta6
++All original copyright notices and credits are retained.
++
++Modifications and performance preset maintained by Supertrinitri.
++
++Project code is distributed under GNU GPL v3. The inherited BCPack tables are excluded from this license; see docs/asset-policy.md.
++
++No game files, proprietary game assets, save files or shader
++caches are distributed with this project.
++
++---
++
++## Original project documentation
++
+ # VIctory fork (work in progress)
+ 
+ A work-in-progress fork of [VIctory](https://github.com/Marvisak/VIctory), a
+diff --git a/apps/victory/src/run.rs b/apps/victory/src/run.rs
+index dc5bf71..ba67446 100644
+--- a/apps/victory/src/run.rs
++++ b/apps/victory/src/run.rs
+@@ -20,7 +20,7 @@ pub fn run(
+     victory_hle::modules::lifecycle::wait_for_previous();
+     let cfg = victory_core::Config::load()?;
+     let original = std::fs::read(exe).with_context(|| format!("reading {}", exe.display()))?;
+-    let prepared = victory_loader::prepare(&original)?;
++    let mut prepared = victory_loader::prepare(&original)?;
+     let hash = prepared.original_hash.to_hex();
+     match victory_game::identify(&hash) {
+         Some(build) => println!("build          {} ({hash})", build.label),
+@@ -28,8 +28,57 @@ pub fn run(
+     }
+ 
+     let images = cfg.cache_subdir("images")?;
++    let main_images = if let Some(value) =
++        std::env::var_os("VICTORY_RESOLUTION").filter(|v| !v.is_empty())
++    {
++        let cap = value
++            .to_str()
++            .and_then(victory_game::resolution::Cap::parse)
++            .context("VICTORY_RESOLUTION expects 960x540, 1280x720 or 1920x1080")?;
++        anyhow::ensure!(
++            matches!(console, Console::SeriesX) && hash.as_str() == victory_game::SCARLETT_MASTER.blake3,
++            "experimental mode cap requires the verified Series X title build"
++        );
++        let section = prepared
++            .info
++            .sections
++            .iter()
++            .find(|s| s.name == ".rdata")
++            .context("title has no read-only data section")?;
++        let data = prepared
++            .bytes
++            .get_mut(section.file_offset as usize..)
++            .and_then(|b| b.get_mut(..section.file_size.min(section.virtual_size) as usize))
++            .context("read-only data section exceeds image file")?;
++        let changed = victory_game::resolution::cap_modes(data, cap).map_err(anyhow::Error::msg)?;
++        let (w, h) = cap.dimensions();
++        println!("mode cap       {w}x{h} ({changed} entries changed)");
++        if cap == victory_game::resolution::Cap::P720 {
++            let section = prepared
++                .info
++                .sections
++                .iter()
++                .find(|s| s.name == ".text")
++                .context("title has no code section")?;
++            let text = prepared
++                .bytes
++                .get_mut(section.file_offset as usize..)
++                .and_then(|b| b.get_mut(..section.file_size.min(section.virtual_size) as usize))
++                .context("code section exceeds image file")?;
++
++            victory_game::resolution::cap_output_pool(text, cap)
++                .map_err(anyhow::Error::msg)?;
++
++            println!("output pool    experimental 8 MiB");
++            images.join(format!("modes-{w}x{h}-pool8-v1"))
++        } else {
++            images.join(format!("modes-{w}x{h}"))
++        }
++    } else {
++        images.clone()
++    };
+     victory_hle::modules::d3d12x::use_shader_cache(cfg.cache_subdir("shaders")?);
+-    let image = victory_loader::load(&prepared, &images)?;
++    let image = victory_loader::load(&prepared, &main_images)?;
+     // The program is mapped from the copy `load` wrote: the file's bytes
+     // and their patched copy are not read again, and were held for the
+     // whole run (two blocks of 114.7 MB each for the title, in
+diff --git a/crates/victory-game/src/lib.rs b/crates/victory-game/src/lib.rs
+index affa682..c04e205 100644
+--- a/crates/victory-game/src/lib.rs
++++ b/crates/victory-game/src/lib.rs
+@@ -15,7 +15,8 @@ pub struct KnownBuild {
+ }
+ 
+ /// Builds we support. Empty until the executable is available.
+-pub const KNOWN_BUILDS: &[KnownBuild] = &[];
++pub const SCARLETT_MASTER: KnownBuild = KnownBuild { label: "Xbox Series master 1.0.2.1", blake3: "b99f876b74d4a77f03af5f878223b27bd647b5c35a79d5decd9f716504239e93" };
++pub const KNOWN_BUILDS: &[KnownBuild] = &[SCARLETT_MASTER];
+ 
+ /// Looks up a build by the BLAKE3 hash of its executable.
+ pub fn identify(blake3_hex: &str) -> Option<&'static KnownBuild> {
+@@ -23,3 +24,5 @@ pub fn identify(blake3_hex: &str) -> Option<&'static KnownBuild> {
+         .iter()
+         .find(|b| b.blake3.eq_ignore_ascii_case(blake3_hex))
+ }
++
++pub mod resolution;
+diff --git a/crates/victory-game/src/resolution.rs b/crates/victory-game/src/resolution.rs
+new file mode 100644
+index 0000000..184057e
+--- /dev/null
++++ b/crates/victory-game/src/resolution.rs
+@@ -0,0 +1,170 @@
++//! Console display modes used by this title when it sizes its own resources.
++//! The cap is applied to the prepared image before Windows maps it.
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum Cap {
++    P540,
++    P720,
++    P1080,
++}
++
++impl Cap {
++    pub fn parse(value: &str) -> Option<Self> {
++        match value {
++            "960x540" => Some(Self::P540),
++            "1280x720" => Some(Self::P720),
++            "1920x1080" => Some(Self::P1080),
++            _ => None,
++        }
++    }
++
++    pub fn dimensions(self) -> (u32, u32) {
++        match self {
++            Self::P540 => (960, 540),
++            Self::P720 => (1280, 720),
++            Self::P1080 => (1920, 1080),
++        }
++    }
++}
++
++// Signature for the five consecutive 60 Hz modes, as identified in the
++// soldsawn fork (037ef58). Only the dimensions in those records are edited.
++const MODES: [(u32, u32); 5] = [
++    (1280, 720),
++    (1664, 936),
++    (1920, 1080),
++    (2560, 1440),
++    (3840, 2160),
++];
++
++fn signature() -> [u8; 80] {
++    let mut pattern = [0; 80];
++    for (record, (w, h)) in pattern.chunks_exact_mut(16).zip(MODES) {
++        for (word, value) in record.chunks_exact_mut(4).zip([w, h, 60, 1]) {
++            word.copy_from_slice(&value.to_le_bytes());
++        }
++    }
++    pattern
++}
++
++pub fn cap_modes(read_only_data: &mut [u8], cap: Cap) -> Result<usize, &'static str> {
++    let pattern = signature();
++    let mut hits = memchr::memmem::find_iter(read_only_data, &pattern);
++    let offset = hits.next().ok_or("console mode table missing")?;
++    if hits.next().is_some() || offset % 4 != 0 {
++        return Err("ambiguous or unaligned console mode table");
++    }
++    let (width, height) = cap.dimensions();
++    let records = &mut read_only_data[offset..offset + pattern.len()];
++    let mut changed = 0;
++    for (record, (w, _)) in records.chunks_exact_mut(16).zip(MODES) {
++        if w > width {
++            record[..4].copy_from_slice(&width.to_le_bytes());
++            record[4..8].copy_from_slice(&height.to_le_bytes());
++            changed += 1;
++        }
++    }
++    Ok(changed)
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn caps_only_dimensions_above_the_requested_mode() {
++        for (cap, count) in [(Cap::P540, 5), (Cap::P720, 4), (Cap::P1080, 2)] {
++            let mut bytes = [vec![0xac; 8], signature().to_vec(), vec![0xac; 8]].concat();
++            assert_eq!(cap_modes(&mut bytes, cap), Ok(count));
++            let (max_w, max_h) = cap.dimensions();
++            for (record, (w, h)) in bytes[8..88].chunks_exact(16).zip(MODES) {
++                let expected = [w.min(max_w), h.min(max_h), 60, 1];
++                assert!(
++                    record
++                        .chunks_exact(4)
++                        .zip(expected)
++                        .all(|(a, b)| a == b.to_le_bytes())
++                );
++            }
++            assert_eq!(bytes[..8], [0xac; 8]);
++            assert_eq!(bytes[88..], [0xac; 8]);
++        }
++    }
++
++    #[test]
++    fn refuses_an_unknown_layout_before_making_any_change() {
++        for mut bytes in [
++            signature()[..79].to_vec(),
++            signature().repeat(2),
++            [vec![0], signature().to_vec()].concat(),
++        ] {
++            let before = bytes.clone();
++            assert!(cap_modes(&mut bytes, Cap::P720).is_err());
++            assert_eq!(before, bytes);
++        }
++    }
++}
++
++
++/// Experimental output pool sizing for the observed 720p configuration.
++/// Preserve the alternate allocation and all original bounds checks.
++pub fn cap_output_pool(text: &mut [u8], cap: Cap) -> Result<bool, &'static str> {
++    if cap != Cap::P720 {
++        return Ok(false);
++    }
++
++    let pattern = [
++        0xb8, 0x00, 0x00, 0x20, 0x05,
++        0xb9, 0x00, 0x00, 0x00, 0x04,
++        0x48, 0x8d, 0x15, 0x0a, 0x7d, 0x22, 0x03,
++        0x49, 0x89, 0xf8,
++        0x48, 0x0f, 0x45, 0xc8,
++    ];
++
++    let mut hits = memchr::memmem::find_iter(text, &pattern);
++    let offset = hits.next().ok_or("output pool signature missing")?;
++
++    if hits.next().is_some() {
++        return Err("ambiguous output pool signature");
++    }
++
++    text[offset + 6..offset + 10]
++        .copy_from_slice(&0x00800000u32.to_le_bytes());
++
++    Ok(true)
++}
++
++#[cfg(test)]
++mod output_pool_tests {
++    use super::*;
++
++    #[test]
++    fn patches_only_verified_720p_pool() {
++        let original = vec![
++            0xb8, 0x00, 0x00, 0x20, 0x05,
++            0xb9, 0x00, 0x00, 0x00, 0x04,
++            0x48, 0x8d, 0x15, 0x0a, 0x7d, 0x22, 0x03,
++            0x49, 0x89, 0xf8,
++            0x48, 0x0f, 0x45, 0xc8,
++        ];
++
++        let mut bytes = original.clone();
++        assert_eq!(cap_output_pool(&mut bytes, Cap::P720), Ok(true));
++
++        let mut expected = original.clone();
++        expected[6..10].copy_from_slice(&0x00800000u32.to_le_bytes());
++        assert_eq!(bytes, expected);
++
++        for cap in [Cap::P540, Cap::P1080] {
++            let mut bytes = original.clone();
++            assert_eq!(cap_output_pool(&mut bytes, cap), Ok(false));
++            assert_eq!(bytes, original);
++        }
++
++        for mut bytes in [original[..23].to_vec(), original.repeat(2)] {
++            let before = bytes.clone();
++            assert!(cap_output_pool(&mut bytes, Cap::P720).is_err());
++            assert_eq!(bytes, before);
++        }
++    }
++}
+diff --git a/crates/victory-gpu/src/draw.rs b/crates/victory-gpu/src/draw.rs
+index 6b4a7ca..a475242 100644
+--- a/crates/victory-gpu/src/draw.rs
++++ b/crates/victory-gpu/src/draw.rs
+@@ -386,6 +386,8 @@ pub(crate) struct State {
+     /// Graphics, compute.
+     host_roots: [usize; 2],
+     host_heaps: [usize; 2],
++    graphics_constants: std::collections::HashMap<u32, Vec<u32>>,
++    graphics_constants_skipped: u64,
+     /// Tables made afresh in this list: (table, slot count, contents) → first
+     /// dynamic slot.
+     fresh_tables: std::collections::HashMap<(u64, u32, u64), u32>,
+@@ -870,6 +872,7 @@ impl State {
+         self.host_pipeline = 0;
+         self.host_roots = [0; 2];
+         self.host_heaps = [0; 2];
++        self.graphics_constants.clear();
+         if self.topology_set {
+             self.set_topology(list, self.topology);
+         }
+@@ -1124,6 +1127,7 @@ impl State {
+             // SAFETY: an open list and shader-visible heaps.
+             unsafe { l.SetDescriptorHeaps(&heaps) };
+             self.host_heaps = self.heaps;
++            self.graphics_constants.clear();
+             self.host_roots = [0; 2];
+         }
+         // The depth target a draw only tests, for the views of it that the
+@@ -1136,6 +1140,9 @@ impl State {
+         TESTED_DEPTH.set((tested, false));
+         let root = p.root.as_raw() as usize;
+         if self.host_roots[usize::from(compute)] != root {
++            if !compute {
++                self.graphics_constants.clear();
++            }
+             // SAFETY: an open list and a live root signature.
+             unsafe {
+                 if compute {
+@@ -1181,7 +1188,14 @@ impl State {
+                 None
+             };
+             if let Some((param, dwords)) = stage.user_data {
+-                let mut values = vec![0u32; dwords as usize];
++                let mut local_values = [0u32; 64];
++                let mut overflow_values;
++                let values = if dwords <= 64 {
++                    &mut local_values[..dwords as usize]
++                } else {
++                    overflow_values = vec![0u32; dwords as usize];
++                    overflow_values.as_mut_slice()
++                };
+                 for u in &t.host.user_data {
+                     if let RootType::Other(kind) = u.root {
+                         values[u.index as usize] =
+@@ -1201,7 +1215,22 @@ impl State {
+                     if compute {
+                         l.SetComputeRoot32BitConstants(param, dwords, values.as_ptr().cast(), 0);
+                     } else {
+-                        l.SetGraphicsRoot32BitConstants(param, dwords, values.as_ptr().cast(), 0);
++                        {
++                        let cached = self.graphics_constants.entry(param).or_default();
++                        if cached.as_slice() != &values[..] {
++                            l.SetGraphicsRoot32BitConstants(param, dwords, values.as_ptr().cast(), 0);
++                            cached.clear();
++                            cached.extend_from_slice(values);
++                        } else {
++                            self.graphics_constants_skipped += 1;
++                            if self.graphics_constants_skipped % 4096 == 0 {
++                                tracing::info!(
++                                    skipped = self.graphics_constants_skipped,
++                                    "graphics root constants reused"
++                                );
++                            }
++                        }
++                    };
+                     }
+                 }
+             }
+diff --git a/crates/victory-gpu/src/host.rs b/crates/victory-gpu/src/host.rs
+index 2ada3db..982e7fc 100644
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -634,7 +634,7 @@ fn create() -> windows::core::Result<Host> {
+             if D3D12GetDebugInterface(&mut dred).is_ok()
+                 && let Some(dred) = dred
+             {
+-                dred.SetAutoBreadcrumbsEnablement(D3D12_DRED_ENABLEMENT_FORCED_ON);
++                dred.SetAutoBreadcrumbsEnablement(if dred_faults_only() { D3D12_DRED_ENABLEMENT_FORCED_OFF } else { D3D12_DRED_ENABLEMENT_FORCED_ON });
+                 dred.SetPageFaultEnablement(D3D12_DRED_ENABLEMENT_FORCED_ON);
+             }
+         }
+@@ -1363,6 +1363,11 @@ fn record_twin_copy(
+ 
+ /// Whether device-removed data is on (`VICTORY_D3D12_DRED`, diagnostics
+ /// builds).
++fn dred_faults_only() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| dred_on() && std::env::var_os("VICTORY_D3D12_DRED").is_some_and(|v| v == "faults"))
++}
++
+ pub(crate) fn dred_on() -> bool {
+     static ON: OnceLock<bool> = OnceLock::new();
+     *ON.get_or_init(|| {
+@@ -1473,6 +1478,7 @@ const SCRATCH_CHUNK: u64 = 4 << 20;
+ const SCRATCH_FIRST: u64 = 256 << 10;
+ /// The most bytes of chunks kept while no list holds them.
+ const SPARE_MOST: u64 = 128 << 20;
++pub(crate) fn ram_pool_limits() -> (usize, u64, u64) { match available_physical_ram().map(|b| b >> 20) { Some(0..=1023) => (32, 32 << 20, 32 << 20), Some(1024..=2047) => (64, 64 << 20, 48 << 20), Some(2048..=4095) => (128, 128 << 20, 64 << 20), _ => (512, 256 << 20, SPARE_MOST) } }
+ 
+ /// Whether lists share their scratch chunks: a list takes a chunk when it
+ /// first needs one, a small one first, and gives all of them back when it
+@@ -1554,9 +1560,11 @@ fn give_chunks(chunks: Vec<(Chunk, u64)>) {
+     let mut freed = Vec::new();
+     {
+         let mut spare = SPARE.lock().unwrap_or_else(|e| e.into_inner());
++        let most = ram_pool_limits().2;
++        while spare.bytes > most { let Some((chunk, size)) = spare.kept.pop() else { break }; spare.bytes -= size; ALIVE[1].fetch_sub(1, Ordering::Relaxed); ALIVE[2].fetch_sub(size, Ordering::Relaxed); ALIVE[3].fetch_sub(1, Ordering::Relaxed); ALIVE[4].fetch_sub(size, Ordering::Relaxed); freed.push(chunk); }
+         for (chunk, size) in chunks {
+             let back = if scratch_pool() {
+-                spare.give(chunk, size, SPARE_MOST)
++                spare.give(chunk, size, most)
+             } else {
+                 Some(chunk)
+             };
+@@ -5867,6 +5875,9 @@ impl Host {
+             }
+             // The plain output: the extended one (with marker texts) came
+             // back without stopped lists on this host.
++            if dred_faults_only() {
++                return text;
++            }
+             let crumbs = match dred.GetAutoBreadcrumbsOutput() {
+                 Ok(crumbs) => crumbs,
+                 Err(e) => {
+@@ -6734,7 +6745,7 @@ impl HostList {
+     fn note(&self, what: impl FnOnce() -> String, range: Option<(u64, u64)>) {
+         // A frame shot times the command: the card's clock before it.
+         crate::shot::stamp(self);
+-        if !dred_on() {
++        if !dred_on() || dred_faults_only() {
+             crate::capture::op(std::ptr::from_ref(self) as usize, what);
+             return;
+         }
+diff --git a/crates/victory-gpu/src/list.rs b/crates/victory-gpu/src/list.rs
+index 3bf89f3..61cce01 100644
+--- a/crates/victory-gpu/src/list.rs
++++ b/crates/victory-gpu/src/list.rs
+@@ -116,7 +116,7 @@ struct List {
+     /// calls record into (decision 0007), and the draw state the title set.
+     uploads: std::sync::Mutex<Vec<Vec<u8>>>,
+     #[cfg(windows)]
+-    host: Option<crate::host::HostList>,
++    host: Recording,
+     #[cfg(windows)]
+     state: std::sync::Mutex<crate::draw::State>,
+     /// The parts of the recording before `host`, in order, each closed: the
+@@ -129,6 +129,62 @@ struct List {
+     gate: Vec<ValueWait>,
+ }
+ 
++/// The title preallocates hundreds of lists. Until a command needs the
++/// native side, opening, closing and resetting an empty recording only
++/// change its logical state. Submitting an empty list still materializes
++/// a closed list so queue ordering, waits and repeated submissions use the
++/// same path as other lists.
++#[cfg(windows)]
++#[derive(Default)]
++struct Recording {
++    native: std::sync::OnceLock<Option<crate::host::HostList>>,
++    closed: bool,
++}
++
++#[cfg(windows)]
++impl Recording {
++    fn list(&self) -> Option<&crate::host::HostList> {
++        self.native.get_or_init(|| {
++            let list = fresh_list()?;
++            if self.closed {
++                list.close();
++            }
++            Some(list)
++        }).as_ref()
++    }
++
++    fn close(&mut self) {
++        if let Some(Some(list)) = self.native.get() {
++            list.close();
++        }
++        self.closed = true;
++    }
++
++    fn reset(&mut self) {
++        if let Some(Some(list)) = self.native.get() {
++            list.reset();
++        } else {
++            // A failed native allocation can be retried for a new recording.
++            self.native.take();
++        }
++        self.closed = false;
++    }
++
++    /// After a cut, the next part is open and replays the title's state.
++    fn replace(&mut self, next: crate::host::HostList) -> Option<crate::host::HostList> {
++        self.closed = false;
++        std::mem::replace(&mut self.native, Some(next).into()).into_inner().flatten()
++    }
++
++    /// Only the submitted recording moves to the queue, with all its
++    /// references. Its logical replacement is empty and closed.
++    fn detach(&mut self) -> Option<crate::host::HostList> {
++        self.list()?;
++        self.closed = true;
++        self.native.take().flatten()
++    }
++}
++
+ /// One part of a title list cut at its waits: the waits the queue stands
+ /// at, then the host list that runs once they are met.
+ #[cfg(windows)]
+@@ -179,7 +235,7 @@ pub(crate) fn host_list<'a>(this: This) -> Option<&'a crate::host::HostList> {
+         return None;
+     }
+     // SAFETY: the title passes one of our lists.
+-    unsafe { (*this.cast::<List>()).host.as_ref() }
++    unsafe { (*this.cast::<List>()).host.list() }
+ }
+ 
+ /// The host side of a submitted list, taken from it: a queue that waits
+@@ -253,7 +309,9 @@ fn fresh_list() -> Option<crate::host::HostList> {
+     };
+     match idle {
+         Some(Idle(list, _)) => Some(list),
+-        None => crate::host::host().and_then(|h| h.new_list().ok()),
++        None => crate::host::host()?.new_list().inspect_err(|e| {
++            tracing::warn!(error = %e, "no host command list");
++        }).ok(),
+     }
+ }
+ 
+@@ -266,11 +324,14 @@ pub(crate) fn recycle(lists: Vec<Detached>, ran: &[usize]) {
+     if !pools() {
+         return;
+     }
++    let limits = crate::host::ram_pool_limits();
++    let most = (IDLE_MOST.0.min(limits.0), IDLE_MOST.1.min(limits.1));
++    let mut freed = Vec::new(); { let mut idle = IDLE.lock().unwrap_or_else(|e| e.into_inner()); while idle.0.len() > most.0 || idle.1 > most.1 { let Some(Idle(host, bytes)) = idle.0.pop() else { break }; idle.1 -= bytes; freed.push(host); } } drop(freed);
+     for (i, Detached { host, _uploads, _state }) in lists.into_iter().enumerate() {
+         // The descriptor slots and the upload memory its commands named.
+         drop(_state);
+         drop(_uploads);
+-        if !ran.contains(&i) || IDLE.lock().unwrap_or_else(|e| e.into_inner()).0.len() >= IDLE_MOST.0 {
++        if !ran.contains(&i) || IDLE.lock().unwrap_or_else(|e| e.into_inner()).0.len() >= most.0 {
+             continue;
+         }
+         // As the title's reset does: what the list kept for its commands
+@@ -278,7 +339,7 @@ pub(crate) fn recycle(lists: Vec<Detached>, ran: &[usize]) {
+         host.reset();
+         let bytes = host.scratch_kept();
+         let mut idle = IDLE.lock().unwrap_or_else(|e| e.into_inner());
+-        if idle.0.len() < IDLE_MOST.0 && idle.1 + bytes <= IDLE_MOST.1 {
++        if idle.0.len() < most.0 && idle.1 + bytes <= most.1 {
+             idle.0.push(Idle(host, bytes));
+             idle.1 += bytes;
+         }
+@@ -310,7 +371,7 @@ fn cut(this: This, wait: ValueWait) {
+     // SAFETY: the title passes one of our lists; a list is recorded by one
+     // thread at a time and is not submitted while it records.
+     let list = unsafe { &mut *this.cast_mut().cast::<List>() };
+-    let Some(current) = list.host.as_ref() else {
++    let Some(current) = list.host.list() else {
+         return;
+     };
+     if current.untouched() {
+@@ -335,7 +396,7 @@ fn cut(this: This, wait: ValueWait) {
+         list.earlier.push(Part { waits, host: done });
+     }
+     // What the title set so far, on the new host list.
+-    if let Some(host) = list.host.as_ref() {
++    if let Some(host) = list.host.list() {
+         list.state
+             .lock()
+             .unwrap_or_else(|e| e.into_inner())
+@@ -363,7 +424,7 @@ pub(crate) fn cut_list(this: This) -> bool {
+ pub(crate) type Parts = Vec<(Vec<ValueWait>, Vec<Detached>, Vec<usize>)>;
+ 
+ /// Takes the host sides of the submitted `lists`, part by part ([`cut`]),
+-/// and leaves each list a new, closed host list for its next reset, as
++/// and leaves each title list logically closed for its next reset, as
+ /// [`detach`] does. What comes back is in the order the queue runs it: a
+ /// new entry starts at every part that has waits; host lists without
+ /// waits join the entry before them. The list's upload memory and draw
+@@ -394,16 +455,10 @@ pub(crate) fn detach_parts(lists: &[This]) -> Parts {
+             }
+             continue;
+         }
+-        let Some(fresh) = fresh_list() else {
+-            continue;
+-        };
+-        // A new host list is open; the title's next call on its list is a
+-        // reset, which wants it closed.
+-        fresh.close();
+         // SAFETY: one of our lists, closed and submitted: nothing records
+         // into it until the title resets it.
+         let list = unsafe { &mut *this.cast_mut().cast::<List>() };
+-        let Some(host) = list.host.replace(fresh) else {
++        let Some(host) = list.host.detach() else {
+             continue;
+         };
+         let earlier = std::mem::take(&mut list.earlier);
+@@ -452,7 +507,7 @@ pub(crate) fn detach_parts(lists: &[This]) -> Parts {
+ }
+ 
+ /// Takes the host sides of submitted lists (each once, however often the
+-/// submission names it) and leaves each list a new, closed host list for
++/// submission names it) and leaves each title list logically closed for
+ /// its next reset: what was taken, and which of them run in what order.
+ #[cfg(windows)]
+ pub(crate) fn detach(lists: &[This]) -> (Vec<Detached>, Vec<usize>) {
+@@ -466,17 +521,11 @@ pub(crate) fn detach(lists: &[This]) -> (Vec<Detached>, Vec<usize>) {
+             order.push(i);
+             continue;
+         }
+-        let Some(fresh) = fresh_list() else {
+-            continue;
+-        };
+-        // A new host list is open; the title's next call on its list is a
+-        // reset, which wants it closed.
+-        fresh.close();
+         let list = this.cast_mut().cast::<List>();
+         // SAFETY: one of our lists, closed and submitted: nothing records
+         // into it until the title resets it.
+         let (host, uploads, state) = unsafe {
+-            let Some(host) = (*list).host.replace(fresh) else {
++            let Some(host) = (*list).host.detach() else {
+                 continue;
+             };
+             let uploads =
+@@ -564,6 +613,10 @@ fn new_list(
+         return E_INVALIDARG;
+     }
+     tracing::debug!(kind, "command list");
++    // Initialize device capabilities at the same point as eager list
++    // creation; only the per-list D3D12 resources are deferred.
++    #[cfg(windows)]
++    let _ = crate::host::host();
+     let list = Box::new(List {
+         object: if crate::device::newer() {
+             Object::new(&NEWER_LIST_FUNCTIONS)
+@@ -579,13 +632,7 @@ fn new_list(
+         newer: [0; 256],
+         uploads: Default::default(),
+         #[cfg(windows)]
+-        host: crate::host::host().and_then(|h| match h.new_list() {
+-            Ok(list) => Some(list),
+-            Err(e) => {
+-                tracing::warn!(error = %e, "no host command list");
+-                None
+-            }
+-        }),
++        host: Recording::default(),
+         #[cfg(windows)]
+         state: {
+             let mut state = crate::draw::State::default();
+@@ -626,8 +673,9 @@ extern "system" fn list_type(this: This) -> u32 {
+ }
+ extern "system" fn close(this: This) -> HRESULT {
+     #[cfg(windows)]
+-    if let Some(host) = host_list(this) {
+-        host.close();
++    if !this.is_null() {
++        // SAFETY: a title list is exclusively recorded/closed before submission.
++        unsafe { (*this.cast_mut().cast::<List>()).host.close() };
+     }
+     S_OK
+ }
+@@ -653,12 +701,13 @@ extern "system" fn reset(this: This, allocator: This, pipeline: This) -> HRESULT
+         let list = unsafe { &mut *this.cast_mut().cast::<List>() };
+         list.earlier.clear();
+         list.gate.clear();
++        #[cfg(feature = "diagnostics")]
++        let started = std::time::Instant::now();
++        list.host.reset();
++        list.state.lock().unwrap_or_else(|e| e.into_inner()).reset(pipeline);
++        #[cfg(feature = "diagnostics")]
++        crate::copystat::recorded(started);
+     }
+-    #[cfg(windows)]
+-    with_state(this, |host, state| {
+-        host.reset();
+-        state.reset(pipeline);
+-    });
+     #[cfg(not(windows))]
+     let _ = (this, pipeline);
+     S_OK
+@@ -2066,7 +2115,7 @@ fn value_written(this: This, address: u64, value: u64) {
+         // SAFETY: the title passes one of our lists; a list is recorded by
+         // one thread at a time and is not submitted while it records.
+         let list = unsafe { &mut *this.cast_mut().cast::<List>() };
+-        let Some(current) = list.host.as_ref() else {
++        let Some(current) = list.host.list() else {
+             return;
+         };
+         let Some(fresh) = fresh_list() else {
+@@ -2079,7 +2128,7 @@ fn value_written(this: This, address: u64, value: u64) {
+             let waits = std::mem::take(&mut list.gate);
+             list.earlier.push(Part { waits, host: done });
+         }
+-        if let Some(host) = list.host.as_ref() {
++        if let Some(host) = list.host.list() {
+             list.state
+                 .lock()
+                 .unwrap_or_else(|e| e.into_inner())
+@@ -2229,6 +2278,92 @@ mod tests {
+     use super::*;
+     use crate::object::slot;
+ 
++    #[cfg(windows)]
++    #[test]
++    fn empty_recordings_need_no_native_lists_until_submitted() {
++        let mut lists: Vec<Recording> = (0..256).map(|_| Recording::default()).collect();
++        for list in &mut lists {
++            list.close();
++            list.reset();
++            list.close();
++            assert!(list.native.get().is_none());
++        }
++        let Some(host) = crate::host::host() else { return };
++        let closed = lists[0].detach().unwrap();
++        host.execute(&[&closed]);
++        assert!(lists[0].native.get().is_none() && lists[0].closed);
++    }
++
++    /// Keep exactly the same logical lists alive for both readings. Warm
++    /// the device and the first Close before measuring; time and Windows
++    /// counters are observations, independent of the correctness tests.
++    #[cfg(all(windows, feature = "diagnostics"))]
++    #[test]
++    #[ignore = "isolated native command allocator and query-heap measurement"]
++    fn measure_private_memory_of_empty_lists() {
++        let host = crate::host::host().expect("D3D12 device for measurement");
++        let warm = host.new_list().unwrap();
++        warm.close();
++        let counters = || {
++            use windows_sys::Win32::System::ProcessStatus::{K32GetProcessMemoryInfo, PROCESS_MEMORY_COUNTERS};
++            use windows_sys::Win32::System::Threading::GetCurrentProcess;
++            let mut c = PROCESS_MEMORY_COUNTERS { cb: size_of::<PROCESS_MEMORY_COUNTERS>() as u32, ..Default::default() };
++            // SAFETY: our own process and a correctly sized output.
++            assert_ne!(unsafe { K32GetProcessMemoryInfo(GetCurrentProcess(), &mut c, c.cb) }, 0);
++            c
++        };
++        let before = counters();
++        let mut lists: Vec<Recording> = (0..256).map(|_| Recording::default()).collect();
++        for list in &mut lists {
++            list.close();
++        }
++        let logical = counters();
++        for list in &lists {
++            list.list().expect("a closed native list");
++        }
++        let native = counters();
++        eprintln!("256 empty lists, private bytes: baseline {}, logical {}, materialized {}; working set bytes: {}, {}, {}",
++            before.PagefileUsage, logical.PagefileUsage, native.PagefileUsage,
++            before.WorkingSetSize, logical.WorkingSetSize, native.WorkingSetSize);
++    }
++
++    #[cfg(windows)]
++    #[test]
++    fn detached_parts_keep_old_writes_and_waits_across_title_reset() {
++        let Some(device) = crate::host::host() else { return };
++        let null = std::ptr::null();
++        let (mut allocator, mut list) = (null, null);
++        assert_eq!(create_allocator(null, 0, &ALLOCATOR_IIDS[0], &mut allocator), S_OK);
++        assert_eq!(create_list(null, 0, 0, allocator, null, &LIST_IIDS[1], &mut list), S_OK);
++        let mut value = 0u64;
++        let address = (&raw mut value) as u64;
++        // Record before the very first reset. The second part waits for
++        // exactly the write of the first one.
++        defer_write(list, address, Written::Value(31), 8);
++        cut(list, ValueWait { address, reference: 31, comparison: 3, wide: true });
++        defer_write(list, address, Written::Value(42), 8);
++        close(list);
++        let parts = detach_parts(&[list]);
++        assert_eq!(parts.len(), 2);
++        reset(list, allocator, null);
++        defer_write(list, address, Written::Value(99), 8);
++        close(list);
++        for (i, (waits, lists, order)) in parts.into_iter().enumerate() {
++            assert_eq!(waits.len(), i);
++            assert!(waits.iter().all(ValueWait::met));
++            assert_eq!(order, [0]);
++            device.execute(&[lists[0].host()]);
++            assert_eq!(value, [31, 42][i]);
++        }
++        let (taken, order) = detach(&[list, list]);
++        assert_eq!(taken.len(), 1);
++        assert_eq!(order, [0, 0]);
++        device.execute(&[taken[0].host()]);
++        assert_eq!(value, 99);
++        assert_eq!(list_release(list), 0);
++        assert_eq!(allocator_release(allocator), 0);
++    }
++
+     #[test]
+     fn every_inline_command_falls_back_to_the_table() {
+         let null = std::ptr::null();
